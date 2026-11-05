@@ -33,6 +33,14 @@ const graph = {
       logo: `${site.url}/images/logo.png`,
       telephone: site.phoneTel,
       areaServed: areas.map(a => ({ '@type': 'City', name: a.name })), // areas already starts with the main city
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${site.name} services`,
+        itemListElement: services.map(s => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.name, description: s.metaDescription, url: `${site.url}/services/${s.slug}` },
+        })),
+      },
     },
     { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, publisher: { '@id': `${site.url}/#org` } },
     ...schema,
