@@ -9,6 +9,7 @@ import { areas } from '../../data/areas';
 import { localService } from '../../data/localServices';
 import { site, tel, withBrand } from '../../data/site';
 import { seoFor } from '../../data/seo';
+import { aiServiceFaqs } from '../../data/aiFaqs';
 import type { Service } from '../../data/types';
 
 export function getStaticPaths() {
@@ -19,7 +20,7 @@ const idx = services.findIndex(x => x.slug === s.slug);
 const others = services.filter(x => x.slug !== s.slug);
 const cities = areas.filter(a => localService(a.slug, s.slug));
 const kw = seoFor(s.slug, site.city);
-const faqs = [...s.faqs, ...(kw?.faqs ?? [])];
+const faqs = [...s.faqs, ...(kw?.faqs ?? []), ...(aiServiceFaqs[s.slug] ?? [])];
 const related = [services[(idx + 1) % services.length], services[(idx + 2) % services.length]];
 const schema = [
   {

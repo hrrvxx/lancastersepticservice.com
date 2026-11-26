@@ -7,6 +7,8 @@ import Cta from '../components/Cta.astro';
 import AreasChips from '../components/AreasChips.astro';
 import { site, tel, featuredServices } from '../data/site';
 import { home } from '../data/home';
+import { aiHomeFaqs } from '../data/aiFaqs';
+const homeFaqs = [...home.faqs, ...aiHomeFaqs];
 import { services } from '../data/services';
 import { areas } from '../data/areas';
 
@@ -15,7 +17,7 @@ const gallery = ['septic-tank-pumping', 'seepage-pit-pumping', 'septic-inspectio
 const nameOf = (slug: string) => services.find(s => s.slug === slug)?.name ?? slug;
 const faqSchema = {
   '@type': 'FAQPage',
-  mainEntity: home.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: homeFaqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 const longforms = [
   { id: 'materials', data: home.materials, img: 'gallery-2', alt: 'New concrete septic tank and leach line parts on a desert lot', alt2: true },
@@ -145,7 +147,7 @@ const longforms = [
     </div>
   </section>
 
-  <Faq faqs={home.faqs} sub={home.faqSub} />
+  <Faq faqs={homeFaqs} sub={home.faqSub} />
 
   <section class="section pain-section" aria-labelledby="pain-heading">
     <div class="container">

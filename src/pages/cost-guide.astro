@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { site } from '../data/site';
+import { aiCostFaqs } from '../data/aiFaqs';
 
 const updated = 'October 27, 2026';
 const sources = [
@@ -77,13 +78,15 @@ const lower = [
   'Spread laundry and heavy water use over the week to go easier on the drainage side.',
 ];
 
-const faqs = [
+const baseFaqs = [
   { q: 'How much does it cost to pump a septic tank?', a: 'Angi puts the 2026 national average at $428, with most homeowners paying $292 to $565. A 1,000-gallon tank runs about $325 to $700. Larger tanks, buried lids and long gaps between pump-outs push the price up.' },
   { q: 'How much does a new septic system cost?', a: 'National data shows most new systems cost $3,590 to $12,463, averaging $8,016. Add a percolation test at $700 to $2,000 and permits at $450 to $2,300. Soil, lot size and whether you need a leach field or seepage pit make the biggest difference.' },
   { q: 'How much does it cost to replace a leach field?', a: 'Angi lists drain field replacement at around $7,000 on average, and replacing both the septic tank and drain field at $5,000 to $12,000. Field size, soil and access drive the final number, and county permits and inspections apply.' },
   { q: 'Is a septic inspection worth it when buying a house?', a: 'A full inspection averages about $550 nationally and around $800 in California. That is small next to septic repair averages near $1,800 or a new system averaging over $8,000, so an inspection helps you know what you are buying.' },
   { q: 'Are these your prices?', a: `No. These are published national ranges from the sources listed below, shown to help you plan. ${site.name} gives a free quote for your property after we know what the job involves, and costs in the ${site.region} can be higher or lower than national averages. County permit fees in Los Angeles and Kern counties set their own amounts.` },
 ];
+// AI questions (data/aiFaqs.ts) go before the closing "Are these your prices?" answer.
+const faqs = [...baseFaqs.slice(0, -1), ...aiCostFaqs, ...baseFaqs.slice(-1)];
 
 const schema = [
   { '@type': 'Article', headline: 'Septic Cost Guide: 2026 Price Ranges', dateModified: '2026-10-27', author: { '@id': `${site.url}/#org` }, publisher: { '@id': `${site.url}/#org` }, mainEntityOfPage: `${site.url}/cost-guide` },
