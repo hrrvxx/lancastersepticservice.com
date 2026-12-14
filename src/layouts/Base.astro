@@ -14,8 +14,9 @@ interface Props {
   image?: string;          // absolute path under /images for og:image
   schema?: object[];       // extra JSON-LD nodes for this page
   preloadHero?: boolean;
+  noindex?: boolean;       // look-alike town x service page kept for visitors only (data/indexedLocal.ts)
 }
-const { title, description, nav, image = '/images/og.jpg', schema = [], preloadHero = false } = Astro.props;
+const { title, description, nav, image = '/images/og.jpg', schema = [], preloadHero = false, noindex = false } = Astro.props;
 // build.format 'file' makes pathname end in .html; canonicals must match the clean URLs used in links and the sitemap.
 const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(cleanPath, site.url).href;
@@ -75,7 +76,7 @@ const allServicesHref = cityCtx ? `/service-areas/${cityCtx}#services` : '/servi
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.png" type="image/png" />

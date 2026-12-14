@@ -12,6 +12,7 @@ import { services } from '../../../data/services';
 import { localServices, serviceHref } from '../../../data/localServices';
 import { site, tel, withBrand } from '../../../data/site';
 import { seoFor } from '../../../data/seo';
+import { indexedLocal } from '../../../data/indexedLocal';
 import type { Area, LocalService, Service } from '../../../data/types';
 
 export function getStaticPaths() {
@@ -45,7 +46,7 @@ const schema = [
   { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title={kw?.title ?? withBrand(`${s.name} in ${a.name}, ${site.stateAbbr}`)} description={l.metaDescription} nav="services" schema={schema} image={`/images/gallery/${s.slug}.jpg`}>
+<Base title={kw?.title ?? withBrand(`${s.name} in ${a.name}, ${site.stateAbbr}`)} description={l.metaDescription} nav="services" noindex={!indexedLocal.has(`${a.slug}/${s.slug}`)} schema={schema} image={`/images/gallery/${s.slug}.jpg`}>
   <PageHero title={`${s.name} in ${a.name}, ${site.state}`} sub={l.heroSub} image={s.slug}
     crumbs={[{ href: '/service-areas', label: 'Service Areas' }, { href: `/service-areas/${a.slug}`, label: a.name }, { label: s.name }]} />
 
