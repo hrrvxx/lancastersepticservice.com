@@ -36,7 +36,7 @@ const schema = [
 ];
 ---
 <Base title={kw?.title ?? withBrand(`${s.name} in ${site.city}, ${site.stateAbbr}`)} description={kw?.metaDesc ?? s.metaDescription} nav="services" schema={schema} image={`/images/gallery/${s.slug}.jpg`}>
-  <PageHero title={`${s.name} in ${site.city}, ${site.state}`} sub={s.heroSub} image={s.slug} crumbs={[{ href: '/services', label: 'Services' }, { label: s.name }]} />
+  <PageHero title={`${s.name} in ${site.city}, ${site.state}`} sub={s.heroSub} image={s.slug} crumbs={[{ href: '/services', label: 'Services' }, { label: s.name }]} benefits={s.benefits.map(b => b.title)} signs={s.signs} />
 
   <section class="section service-detail-section" aria-labelledby="service-detail-heading">
     <div class="container service-detail-inner">

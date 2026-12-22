@@ -57,7 +57,7 @@ const schema = [
 ---
 <Base title={kw?.title ?? withBrand(`${s.name} in ${a.name}, ${site.stateAbbr}`)} description={l.metaDescription} nav="services" noindex={!indexed} schema={schema} image={`/images/gallery/${s.slug}.jpg`}>
   <PageHero title={`${s.name} in ${a.name}, ${site.state}`} sub={l.heroSub} image={s.slug}
-    crumbs={[{ href: '/service-areas', label: 'Service Areas' }, { href: `/service-areas/${a.slug}`, label: a.name }, { label: s.name }]} />
+    crumbs={[{ href: '/service-areas', label: 'Service Areas' }, { href: `/service-areas/${a.slug}`, label: a.name }, { label: s.name }]} benefits={benefits.map(b => b.title)} signs={s.signs} />
 
   <section class="section service-detail-section" aria-labelledby="local-service-heading">
     <div class="container service-detail-inner">

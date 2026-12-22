@@ -1,6 +1,10 @@
 import type { HomeContent, AboutContent } from './types';
 
 export const home: HomeContent = {
+  signs: {
+    title: 'Not sure if it is a septic problem? Call if you notice:',
+    items: ['Slow drains all over the house', 'Toilets that gurgle', 'Sewage smells in the yard', 'Water backing up in the shower'],
+  },
   metaTitle: "Septic Tank Pumping in Lancaster, CA | Lancaster Septic Service",
   metaDescription: "Septic tank pumping in Lancaster, CA by a locally owned crew, plus seepage pit pumping, inspections, repairs and risers across the Antelope Valley.",
   heroEyebrow: "Locally Owned & Operated",

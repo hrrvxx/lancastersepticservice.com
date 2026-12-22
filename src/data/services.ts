@@ -51,6 +51,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Not sure if your pit is full? Call if you notice:',
+      items: ['Showers that drain slowly', 'Toilets that will not flush right', 'A pit that stays full', 'A cap that is cracked or sinking'],
+    },
     slug: "seepage-pit-pumping",
     name: "Seepage Pit Pumping",
     short: "Seepage pit pumping for Lancaster properties where the pit has filled and drains have slowed. Our crew pumps the pit, looks at how fast it recovers, and tells you whether the soil around it is still taking water.",
@@ -100,6 +104,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Is it time for an inspection? Call if you have:',
+      items: ['A home sale coming up', 'No record of the last pumping', 'Soggy ground or odors outside', 'Drains that have started to slow'],
+    },
     slug: "septic-inspection",
     name: "Septic Inspections",
     short: "Septic inspections for Lancaster home buyers, sellers and owners who want to know where their system stands. We open the tank, check the components and drainage, and explain the findings in a written summary you can share.",
@@ -149,6 +157,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Not sure what has failed? Call if you notice:',
+      items: ['An alarm that keeps sounding', 'Slow drains or gurgling toilets', 'A lid that is cracked', 'Sewage smells near the tank'],
+    },
     slug: "septic-repair",
     name: "Septic System Repair",
     short: "Septic system repair for Lancaster homes with broken baffles, cracked lids, damaged pipes, failed pumps or alarms. Our crew tracks down the cause, explains the fix before starting, and repairs the part that failed instead of replacing everything.",
@@ -198,6 +210,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Is your leach field failing? Call if you notice:',
+      items: ['Soggy or spongy ground', 'Extra green grass over the field', 'Sewage smells outside', 'Drains that slow after laundry'],
+    },
     slug: "leach-field-repair",
     name: "Leach Field Repair",
     short: "Leach field repair for Lancaster properties with soggy ground, surfacing effluent or drains that slow down after every load of laundry. We figure out why the field stopped absorbing and recommend the repair that fits your soil and lot.",
@@ -247,6 +263,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Repair or replace? Call if you notice:',
+      items: ['Backups that keep coming back', 'Wastewater on the surface', 'A tank that refills quickly', 'A tank that is badly cracked'],
+    },
     slug: "septic-installation",
     name: "Septic Installation & Replacement",
     short: "Septic installation and replacement for Lancaster homes, new builds and properties whose old system has reached the end of its life. We help plan the layout, set the new tank and disposal area, and walk you through each step.",
@@ -296,6 +316,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Would risers help? Call if you have:',
+      items: ['A tank lid buried in the dirt', 'A cracked or lightweight lid', 'Sand or rain getting in the tank', 'To dig before every pumping'],
+    },
     slug: "septic-risers",
     name: "Septic Riser & Lid Installation",
     short: "Septic riser and lid installation for Lancaster homes with tank lids buried under dirt, gravel or landscaping. Risers bring access up to ground level, so every future pumping and inspection is quicker, cleaner and easier on your yard.",
@@ -345,6 +369,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Is your grease trap full? Call if you notice:',
+      items: ['Kitchen sinks that drain slowly', 'Bad smells near the trap', 'Grease coming back up a drain', 'A pumping date that has passed'],
+    },
     slug: "grease-trap-pumping",
     name: "Grease Trap Pumping",
     short: "Grease trap and interceptor pumping for Lancaster restaurants, cafes, school kitchens and other food businesses. We pump out fats, oils and food solids, clean the trap, check the baffles and keep a service record for your files.",
@@ -394,6 +422,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Is it an emergency? Call if you notice:',
+      items: ['Sewage backing up inside', 'Several slow drains at once', 'Toilets that gurgle', 'Water rising in a floor drain'],
+    },
     slug: "emergency-septic-service",
     name: "Emergency Septic Service",
     short: "Emergency septic service for Lancaster homes and businesses facing sewage backups, overflowing tanks, alarms or surfacing waste. Call us, tell us what is happening, and we will get a truck out as soon as we can.",
@@ -443,6 +475,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Is it the line or the tank? Call if you notice:',
+      items: ['Slow drains even after pumping', 'Clogs that keep coming back', 'Toilets that gurgle', 'Large trees near the pipe'],
+    },
     slug: "septic-line-jetting",
     name: "Septic Line Jetting & Camera Inspection",
     short: "Septic line jetting and camera inspection for Lancaster homes with slow drains, recurring clogs or roots in the pipes. We scour the lines with high-pressure water, then run a camera to show you exactly what is inside.",
@@ -492,6 +528,10 @@ export const services: Service[] = [
     ]
   },
   {
+    signs: {
+      title: 'Cannot find your septic tank? Call if you have:',
+      items: ['No map or records of the system', 'A pumping coming up', 'A home sale in progress', 'Plans to dig or build in the yard'],
+    },
     slug: "septic-tank-locating",
     name: "Septic Tank Locating",
     short: "Septic tank locating for Lancaster homeowners, buyers and contractors who need to know where the tank and lids are. We find the tank, mark the lids on the ground and tell you how deep they sit.",

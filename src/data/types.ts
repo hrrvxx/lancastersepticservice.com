@@ -3,7 +3,11 @@
 export interface Card { title: string; text: string }
 export interface Faq { q: string; a: string }
 
+// Page-hero box beside the form: a question and 4 short signs that it is time to call (owner 2026-12-22).
+export interface Signs { title: string; items: string[] }
+
 export interface Service {
+  signs?: Signs;           // only when the site-wide signs (home.signs) do not fit this service
   slug: string;            // e.g. "deck-installation" → /services/deck-installation
   name: string;            // "Deck Installation"
   short: string;           // card blurb, 30–45 words
@@ -36,6 +40,7 @@ export interface Area {
 export interface Longform { eyebrow: string; title: string; sub: string; paragraphs: string[] }
 
 export interface HomeContent {
+  signs?: Signs;
   metaTitle: string;
   metaDescription: string;
   heroEyebrow: string;

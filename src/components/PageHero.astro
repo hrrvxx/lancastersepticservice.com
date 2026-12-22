@@ -1,10 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
+import { home } from '../data/home';
 import { site, tel } from '../data/site';
+import type { Signs } from '../data/types';
+// benefits: short check-marked points beside the form (service pages). With a form, the text side also shows the
+// homepage's trust badges and signs that it is time to call, so it fills the form's height; phones show neither (site.css).
 // form: compact lead form beside the heading (every page hero has one; the homepage has its own hero).
-interface Props { title: string; sub: string; image?: string; crumbs?: { href?: string; label: string }[]; form?: boolean }
-const { title, sub, image = 'gallery-1', crumbs = [], form = true } = Astro.props;
+interface Props { title: string; sub: string; image?: string; crumbs?: { href?: string; label: string }[]; form?: boolean; benefits?: string[]; signs?: Signs }
+const { title, sub, image = 'gallery-1', crumbs = [], form = true, benefits = [], signs = home.signs } = Astro.props;
 const here = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -17,7 +21,7 @@ const breadcrumbSchema = {
   })),
 };
 ---
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c')} />
 <section class="page-hero" aria-label={`${title} page header`}>
   <picture>
     <source type="image/webp" srcset={`/images/gallery/${image}.webp`} />
@@ -37,10 +41,28 @@ const breadcrumbSchema = {
     </nav>
     <h1>{title}</h1>
     <p class="page-hero-sub">{sub}</p>
+    {form && benefits.length > 0 && (
+      <ul class="page-hero-benefits">{benefits.slice(0, 4).map(b => <li><Icon name="check" size={18} /><span>{b}</span></li>)}</ul>
+    )}
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-      <a href={tel} class="btn btn-call"><span><Icon name="phone" /> Call for a Free Quote</span></a>
+      <a href={tel} class="btn btn-call"><span><Icon name="phone" /> Call {site.phoneDisplay}</span></a>
       {!form && <a href="/contact" class="btn btn-outline-white"><span>Request Service Online</span></a>}
     </div>
+    {form && (
+      <>
+        <div class="hero-pills page-hero-pills">
+          <span>&#10003; <span>Free Repair Quotes</span></span>
+          <span>&#10003; <span>Locally Owned &amp; Operated</span></span>
+          <span>&#10003; <span>Quality Guaranteed</span></span>
+        </div>
+        {signs && (
+          <div class="page-hero-signs">
+            <p>{signs.title}</p>
+            <ul>{signs.items.map(i => <li>{i}</li>)}</ul>
+          </div>
+        )}
+      </>
+    )}
     </div>
     {form && <div class="page-hero-form"><LeadForm id="hero-form" /></div>}
   </div>

@@ -61,6 +61,30 @@
 .page-hero-form .form-card { color: var(--text); }
 @media (max-width: 1024px) { .page-hero-inner--form { grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; } }
 @media (max-width: 860px) { .page-hero-inner--form { grid-template-columns: 1fr; gap: 28px; } }
+/* Text side of the page hero fills the form's height (owner 2026-12-22). Stacked layouts hide it so the form stays high. */
+.page-hero-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0 0 24px; padding: 0; list-style: none; }
+.page-hero-benefits li { display: flex; gap: 10px; align-items: flex-start; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.4; }
+.page-hero-benefits svg { flex: 0 0 auto; margin-top: 2px; color: var(--accent-on-dark); }
+.page-hero-signs { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.22); }
+.page-hero-signs p { margin: 0 0 16px; color: #fff; font-size: 17px; font-weight: 700; }
+.page-hero-signs ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.page-hero-signs li { padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: 6px; background: rgba(255,255,255,0.1); color: #fff; font-size: 15px; font-weight: 600; line-height: 1.35; }
+@media (max-width: 1024px) { .page-hero-benefits { display: none; } }
+@media (max-width: 860px) { .page-hero-benefits, .page-hero-pills, .page-hero-signs { display: none; } }
+/* Side by side, the form is never shorter than the copy: the card fills the row and the message box takes the extra height (owner 2026-12-22).
+   The homepage hero stacks at 768px, inner page heroes at 860px. */
+@media (min-width: 769px) {
+  .hero-inner { align-items: stretch; }
+  .hero-inner .hero-text { align-self: center; }
+  #hero-form-card, #hero-form-card .form-card, #hero-form-card .lead-form, #hero-form-card .form-group:has(textarea) { display: flex; flex-direction: column; }
+  #hero-form-card .form-card, #hero-form-card .lead-form, #hero-form-card .form-group:has(textarea), #hero-form-card .form-group textarea { flex: 1 1 auto; }
+}
+@media (min-width: 861px) {
+  .page-hero-inner--form { align-items: stretch; }
+  .page-hero-inner--form .page-hero-text { align-self: center; }
+  .page-hero-form, .page-hero-form .form-card, .page-hero-form .lead-form, .page-hero-form .form-group:has(textarea) { display: flex; flex-direction: column; }
+  .page-hero-form .form-card, .page-hero-form .lead-form, .page-hero-form .form-group:has(textarea), .page-hero-form .form-group textarea { flex: 1 1 auto; }
+}
 .contact-map { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
 .contact-map iframe { display: block; border: 0; }
 /* Long localized button labels ("Get a Free Warehouse & Industrial Cleaning Quote in Virginia Beach")
